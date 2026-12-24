@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartão fidelidade | C&amp;F Studio Sucupira</title>
+<meta name="description" content="A cada 10 visitas, ganhe um corte ou tratamento. Salve seu cartão no celular.">
+<meta name="theme-color" content="#0b0e11">
+<meta property="og:title" content="Cartão fidelidade C&amp;F Studio Sucupira">
+<meta property="og:description" content="A cada 10 visitas, ganhe um corte ou tratamento.">
+<meta property="og:image" content="https://fabianomoliveira.github.io/cartao/logo-completo.png">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{--fundo:#0b0e11;--placa:#13181d;--linha:#343a40;--ouro:#dcb76e;--ouro2:#a9803f;--texto:#f3f1ec;--suave:#b2b5b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.55 Montserrat,"Segoe UI",sans-serif}
+main{max-width:1020px;margin:auto;padding:28px 20px 48px;display:grid;gap:32px}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,8vw,50px);line-height:1.12;color:var(--ouro)}
+h2{font-size:24px;margin-bottom:14px}
+p{margin:0}.suave{color:var(--suave)}
+.marca{width:168px;display:block;margin:0 0 18px -14px;mix-blend-mode:lighten}
+.intro p{margin-top:14px;max-width:34em}
+.selos{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--ouro2);margin-top:24px}
+form,.pronto{background:var(--placa);border:1px solid var(--linha);border-radius:16px;padding:24px 20px}
+label{display:block;font-weight:500;margin-bottom:16px}
+input{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;color:var(--texto);background:var(--fundo);border:1px solid #6d7378;border-radius:10px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.mel{position:absolute;left:-9999px}
+button{width:100%;padding:15px;font-family:inherit;font-size:16px;font-weight:600;border-radius:10px;cursor:pointer;border:1px solid var(--ouro);margin-top:10px}
+.cheio{background:var(--ouro);color:#17120a}.vazio{background:none;color:var(--ouro)}
+button:disabled{opacity:.6;cursor:default}
+#aviso{margin-top:14px;min-height:1.5em;font-weight:500}#aviso:empty{min-height:0;margin:0}
+.priv{font-size:14px;margin-top:16px;color:var(--suave)}
+ol{margin:0;padding-left:22px;display:grid;gap:10px;max-width:38em}li::marker{color:var(--ouro);font-weight:600}
+.qr{display:none}
+footer{border-top:1px solid var(--linha);padding-top:20px;font-size:14px;color:var(--suave)}
+@media(min-width:860px){main{grid-template-columns:1.15fr 1fr;column-gap:56px;padding-top:52px;align-items:start}footer{grid-column:1/-1}
+.qr{display:flex;gap:18px;align-items:center;margin-top:20px}.qr img{width:124px;border-radius:8px}}
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <img class="marca" src="logo-completo.png" alt="C&amp;F Studio Sucupira" width="168" height="168">
+  <h1>Dez visitas valem um corte ou tratamento</h1>
+  <p class="suave">Seu cartão fidelidade fica guardado no celular. A cada visita, mostre no caixa e ganhe um selo.</p>
+  <img class="selos" src="selos-6.png" alt="Exemplo de cartão com 6 de 10 selos preenchidos" width="1032" height="336">
+</section>
+<section>
+  <form id="f">
+    <h2>Pegue seu cartão</h2>
+    <label>Seu nome<input id="nome" autocomplete="name" maxlength="40" required></label>
+    <label>Celular com DDD<input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="20" placeholder="(83) 90000-0000" required></label>
+    <input class="mel" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="cheio" id="android" type="submit">Adicionar no Android</button>
+    <button class="vazio" id="ios" type="button">Adicionar no iPhone</button>
+    <p id="aviso" role="status"></p>
+    <p class="priv">Usamos seu nome e celular só para o programa de fidelidade. Para corrigir ou apagar seus dados, fale com a gente no balcão.</p>
+  </form>
+  <div class="qr"><img src="qr-instalar.svg" alt="QR Code para abrir esta página no celular"><p class="suave">Está no computador? Aponte a câmera do celular para continuar por lá.</p></div>
+</section>
+<section>
+  <h2>Como funciona</h2>
+  <ol><li>Preencha seus dados e toque no botão do seu celular.</li><li>Confirme na Carteira do Google. O cartão fica salvo nela.</li><li>Em cada visita, abra o cartão e mostre o QR Code no caixa.</li></ol>
+</section>
+<footer>C&amp;F Studio Sucupira</footer>
+</main>
+<script>
+/* Cole aqui o endereço do Apps Script (termina em /exec). Nunca coloque chaves neste arquivo. */
+const CADASTRO = "";
+const $ = id => document.getElementById(id), aviso = t => $("aviso").textContent = t;
+$("ios").onclick = () => aviso("O cartão para iPhone ainda não está disponível. Peça o seu no balcão enquanto isso.");
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { $("ios").className = "cheio"; $("android").className = "vazio"; $("f").insertBefore($("ios"), $("android")); }
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  const tel = $("tel").value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+  if (tel.length < 10 || tel.length > 11) { aviso("Confira o celular: digite o DDD e o número."); $("tel").focus(); return; }
+  if (!CADASTRO) { aviso("O cadastro ainda está sendo preparado. Volte em breve."); return; }
+  $("android").disabled = true; aviso("Criando seu cartão…");
+  try {
+    const r = await fetch(CADASTRO, { method: "POST", body: JSON.stringify({ nome: $("nome").value, tel, site: $("site").value }) });
+    const d = await r.json();
+    if (d.link && d.link.startsWith("https://pay.google.com/gp/v/save/")) { aviso("Abrindo a Carteira do Google…"); location.href = d.link; }
+    else aviso(d.erro || "Não foi possível criar o cartão. Tente de novo.");
+  } catch { aviso("Sem conexão com o cadastro. Verifique a internet e tente de novo."); }
+  $("android").disabled = false;
+};
+</script>
+</body>
+</html>
